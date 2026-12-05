@@ -10,7 +10,9 @@
 class Five_FiveTactoe_board : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
+    char opponent_of(char symbol) const;
 
+static constexpr int TOTAL_MOVES = 24;
 public:
     Five_FiveTactoe_board();
 
@@ -19,27 +21,28 @@ public:
     bool is_win(const bgf::Player<char>& player) const override;
     bool is_lose(const bgf::Player<char>& player) const override;
     bool is_draw(const bgf::Player<char>& player) const override;
-    int countSequences(const bgf::Board<char>& board, char symbol) const;
-    int compareSequences(const bgf::Board<char>& board, char symbol) const;
+    bool has_sequence(int r1, int c1, int r2, int c2, int r3, int c3, char symbol) const;
+    int countSequences( char symbol) const;
+    int compareSequences(char symbol) const;
 
     std::unique_ptr<bgf::Board<char>> clone() const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
-class XOMinimaxPlayer : public bgf::Player<char> {
+class FiveMinimaxPlayer : public bgf::Player<char> {
 private:
+    static constexpr int MAX_DEPTH = 3;   // عدد الحركات اللي الـ AI بيفكر فيها قدام
     char opponent_symbol() const;
-    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+    int minimax(Five_FiveTactoe_board& sim_board, int depth, bool is_maximizing) const;
 
 public:
-    XOMinimaxPlayer(std::string name, char symbol);
-
+    FiveMinimaxPlayer(std::string name, char symbol);
     std::optional<bgf::Move<char>> choose_move() override;
 };
 
-class XOConsoleUI : public bgf::ConsoleUI<char> {
+class Five_FiveTactoe_ConsoleUI : public bgf::ConsoleUI<char> {
 public:
-    XOConsoleUI();
+    Five_FiveTactoe_ConsoleUI();
 
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
