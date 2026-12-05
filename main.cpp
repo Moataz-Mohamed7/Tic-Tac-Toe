@@ -29,6 +29,15 @@ void play_five_five_tactoe() {
     game.run();
 }
 
+void play_Word_Tactoe() {
+    auto ui = std::make_shared<Word_TicTacToe_ConsoleUI>();
+    auto board = std::make_shared<Word_TicTacToe_board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 
 int main() {
     while (true) {
@@ -38,6 +47,7 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical Tic-Tac-Toe (3x3)\n"
             << "3. Five-Five Tactoe (5x5)\n"
+            << "4. Word Tic-Tac-Toe (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -59,6 +69,9 @@ int main() {
             break;
         case 3:
             play_five_five_tactoe();
+            break;
+        case 4:
+            play_Word_Tactoe();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";

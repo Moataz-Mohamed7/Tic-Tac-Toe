@@ -101,6 +101,12 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> numerical_ConsoleUI::setup_pla
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);
 
+        
+         while (type == bgf::PlayerType::AI) {
+           display_message("Smart AI is not available for this game. Please choose again.");
+           type = prompt_player_type(label);
+}
+
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
