@@ -3,6 +3,7 @@
 #include "SUS_Game.h"
 #include "numerical_tic_tac_toe.h"
 #include "Game3_4.h"
+#include "memory_tic_tac_toe.h"
 #include <iostream>
 
 void play_xo();
@@ -10,6 +11,7 @@ void play_SUS();
 void play_numerical_tic_tac_toe();
 void play_five_five_tactoe();
 void play_Word_Tactoe();
+void play_mem_tic();
 
 int main() {
     while (true) {
@@ -21,6 +23,7 @@ int main() {
             << "3. Numerical Tic-Tac-Toe (3x3)\n"
             << "4. Five-Five Tactoe (5x5)\n"
             << "5. Word Tic-Tac-Toe (3x3)\n"
+            << "6. Memory Tic-Tac-Toe (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -44,10 +47,13 @@ int main() {
             play_numerical_tic_tac_toe();
             break;
         case 4:
-          play_five_five_tactoe();
+            play_five_five_tactoe();
             break;
         case 5:
             play_Word_Tactoe();
+            break;
+        case 6:
+            play_mem_tic();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
@@ -111,3 +117,10 @@ void play_Word_Tactoe() {
     game.run();
 }
 
+void play_mem_tic() {
+    auto ui = std::make_shared<mem_ConsoleUI>();
+    auto board = std::make_shared<memory_tic>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
