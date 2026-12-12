@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 #include "4x4Tic-Tac-Toe.h"
+#include "Pyramid_Tic-Tac-Toe.h"
 #include <iostream>
 #include <limits>
 
@@ -21,6 +22,14 @@ void play_4x4() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_pyramid() {
+    auto ui = std::make_shared<BoardPyramidConsoleUI>();
+    auto board = std::make_shared<BoardPyramid>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -29,6 +38,7 @@ int main() {
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "2. 4x4 Tic-Tac-Toe\n"
+            << "3. Pyramid Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -47,6 +57,9 @@ int main() {
             break;
         case 2:
             play_4x4();
+            break;
+        case 3:
+            play_pyramid();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
