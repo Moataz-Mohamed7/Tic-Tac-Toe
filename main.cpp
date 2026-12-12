@@ -16,6 +16,56 @@ void play_xo() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+/**
+ * @brief the setup_players method returns the players in a vector of shared pointers objects
+ * but we still need to give them to the board so that the board can access their points 
+ * and update them when a player makes a move, so we use the .get() method to get the raw pointer from the sha_ptr object
+ * and cast them to SUSPlayer* to make sure they are accutally pointing to SUSPlayers objects.   
+ */
+void play_SUS() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+    board->set_players(dynamic_cast<SUSPlayer*>(players[0].get()), dynamic_cast<SUSPlayer*>(players[1].get()));
+
+    bgf::GameEngine<char> game (board, players, ui);
+    game.run();
+}
+
+void play_numerical_tic_tac_toe() {
+    auto ui = std::make_shared<numerical_ConsoleUI>();
+    auto board = std::make_shared<numerical_tic_tac_toe>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_five_five_tactoe() {
+    auto ui = std::make_shared<Five_FiveTactoe_ConsoleUI>();
+    auto board = std::make_shared<Five_FiveTactoe_board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_Word_Tactoe() {
+    auto ui = std::make_shared<Word_TicTacToe_ConsoleUI>();
+    auto board = std::make_shared<Word_TicTacToe_board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_mem_tic() {
+    auto ui = std::make_shared<mem_ConsoleUI>();
+    auto board = std::make_shared<memory_tic>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 void play_4x4() {
     auto ui = std::make_shared<Board4x4ConsoleUI>();
@@ -81,63 +131,3 @@ int main() {
 }
 
 
-
-void play_xo() {
-    auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
-    auto players = ui->setup_players();
-    
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
-/**
- * @brief the setup_players method returns the players in a vector of shared pointers objects
- * but we still need to give them to the board so that the board can access their points 
- * and update them when a player makes a move, so we use the .get() method to get the raw pointer from the sha_ptr object
- * and cast them to SUSPlayer* to make sure they are accutally pointing to SUSPlayers objects.   
- */
-void play_SUS() {
-    auto ui = std::make_shared<SUSConsoleUI>();
-    auto board = std::make_shared<SUSBoard>();
-    auto players = ui->setup_players();
-    board->set_players(dynamic_cast<SUSPlayer*>(players[0].get()), dynamic_cast<SUSPlayer*>(players[1].get()));
-
-    bgf::GameEngine<char> game (board, players, ui);
-    game.run();
-}
-
-void play_numerical_tic_tac_toe() {
-    auto ui = std::make_shared<numerical_ConsoleUI>();
-    auto board = std::make_shared<numerical_tic_tac_toe>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
-void play_five_five_tactoe() {
-    auto ui = std::make_shared<Five_FiveTactoe_ConsoleUI>();
-    auto board = std::make_shared<Five_FiveTactoe_board>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
-void play_Word_Tactoe() {
-    auto ui = std::make_shared<Word_TicTacToe_ConsoleUI>();
-    auto board = std::make_shared<Word_TicTacToe_board>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
-void play_mem_tic() {
-    auto ui = std::make_shared<mem_ConsoleUI>();
-    auto board = std::make_shared<memory_tic>();
-    auto players = ui->setup_players();
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
