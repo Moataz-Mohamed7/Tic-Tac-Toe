@@ -1,17 +1,30 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "4x4Tic-Tac-Toe.h"
 #include "SUS_Game.h"
 #include "numerical_tic_tac_toe.h"
 #include "Game3_4.h"
 #include "memory_tic_tac_toe.h"
 #include <iostream>
+#include <limits>
 
-void play_xo();
-void play_SUS();    
-void play_numerical_tic_tac_toe();
-void play_five_five_tactoe();
-void play_Word_Tactoe();
-void play_mem_tic();
+void play_xo() {
+    auto ui = std::make_shared<XOConsoleUI>(); 
+    auto board = std::make_shared<XOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_4x4() {
+    auto ui = std::make_shared<Board4x4ConsoleUI>();
+    auto board = std::make_shared<Board4x4>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -24,6 +37,7 @@ int main() {
             << "4. Five-Five Tactoe (5x5)\n"
             << "5. Word Tic-Tac-Toe (3x3)\n"
             << "6. Memory Tic-Tac-Toe (3x3)\n"
+            << "7. 4x4 Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -54,6 +68,9 @@ int main() {
             break;
         case 6:
             play_mem_tic();
+            break;
+        case 7:
+            play_4x4();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
