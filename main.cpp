@@ -9,6 +9,7 @@
 #include "memory_tic_tac_toe.h"
 #include <iostream>
 #include <limits>
+#include <stdexcept>
 
 void play_xo();
 void play_SUS();
@@ -153,12 +154,18 @@ void play_five_five_tactoe() {
 }
 
 void play_Word_Tactoe() {
-    auto ui = std::make_shared<Word_TicTacToe_ConsoleUI>();
-    auto board = std::make_shared<Word_TicTacToe_board>();
-    auto players = ui->setup_players();
+    // The Word Tic-Tac-Toe game requires a dictionary file to validate words. If the file is missing, we catch the exception and display an error message.
+    try {
+        auto ui = std::make_shared<Word_TicTacToe_ConsoleUI>();
+        auto board = std::make_shared<Word_TicTacToe_board>();
+        auto players = ui->setup_players();
 
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
+        bgf::GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+    catch (const std::runtime_error& e) { // Catch the exception thrown when the dictionary file is not found
+        std::cout << e.what() << '\n';
+    }
 }
 
 void play_mem_tic() {
