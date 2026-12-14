@@ -5,6 +5,7 @@
 #include <cctype>
 #include <random>
 #include <fstream>
+#include <stdexcept>
 
 
 Five_FiveTactoe_board::Five_FiveTactoe_board()
@@ -44,6 +45,7 @@ bool Five_FiveTactoe_board::undo_move(const bgf::Move<char>& move) {
     return true;
 }
 bool Five_FiveTactoe_board::has_sequence(int r1, int c1, int r2, int c2, int r3, int c3, char symbol) const
+// check if the three cells are in bounds and contain the same symbol
 {
     return  in_bounds(r1, c1)  &&  in_bounds(r2, c2)  &&  in_bounds(r3, c3)
          && get_cell(r1, c1) == symbol
@@ -62,36 +64,37 @@ int Five_FiveTactoe_board::countSequences( char symbol) const
         {
             if (get_cell(i, j) != symbol)
                 continue;
-
-if (has_sequence(i, j,  i, j + 1,  i, j + 2,  symbol))          count++;        // horizontal
-if (has_sequence(i, j,  i + 1, j,  i + 2, j,  symbol))          count++;        // vertical
-if (has_sequence(i, j,  i + 1, j + 1,  i + 2, j + 2,  symbol))  count++;        // diagonal
-if (has_sequence(i, j,  i + 1, j - 1,  i + 2, j - 2,  symbol))  count++;        // anti-diagonal
+// check all possible sequences in all directions (horizontal, vertical, diagonal, anti-diagonal) starting from the current cell
+if (has_sequence(i, j,  i, j + 1,  i, j + 2,  symbol))          count++;        // if there is a horizontal sequence of three equal symbols starting from (i,j)
+if (has_sequence(i, j,  i + 1, j,  i + 2, j,  symbol))          count++;        // check also in vertical direction
+if (has_sequence(i, j,  i + 1, j + 1,  i + 2, j + 2,  symbol))  count++;        // and in diagonal
+if (has_sequence(i, j,  i + 1, j - 1,  i + 2, j - 2,  symbol))  count++;        // and in anti-diagonal
                 
 }
     }
     return count;
 }
+
 char Five_FiveTactoe_board::opponent_of(char symbol) const
 {
     if (symbol == 'X')
         return 'O';
     return 'X';
 }
-
+// determines if the current player has more sequences than the opponent, less, or equal
 int Five_FiveTactoe_board::compareSequences(char symbol) const
 {
 
 
            int playerseq = countSequences(symbol);
            int opponentseq = countSequences(opponent_of(symbol));
-          if(playerseq > opponentseq)
+          if(playerseq > opponentseq) // if the current player has more sequences than the opponent, return 1
             return 1;
 
-          else if(playerseq < opponentseq)
+          else if(playerseq < opponentseq) // if the current player has fewer sequences than the opponent, return -1
             return -1;
 
-          else
+          else // if the current player has equal sequences to the opponent, return 0
             return 0;
 }
 
@@ -110,7 +113,7 @@ bool Five_FiveTactoe_board::is_lose(const bgf::Player<char>& player) const
 {
 if(n_moves != TOTAL_MOVES)
     {
-        return false; // 
+        return false; // If the board is not full, there can't be a win
     }
     return compareSequences(player.get_symbol() ) == -1; // check if the current player has fewer sequences than the opponent
     
@@ -153,12 +156,12 @@ int FiveMinimaxPlayer::minimax(Five_FiveTactoe_board& sim_board, int depth, bool
     bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
 
 
-    if (sim_board.is_win(self_probe))  return 1000;
-    if (sim_board.is_lose(self_probe)) return -1000;
-    if (sim_board.is_draw(self_probe)) return 0;
+    if (sim_board.is_win(self_probe))  return 10000; // if the current player wins, return a high positive score
+    if (sim_board.is_lose(self_probe)) return -10000; // if the current player loses, return a high negative score
+    if (sim_board.is_draw(self_probe)) return 0; // if the game is a draw, return 0
 
     // 2) if we reached the maximum depth, return the value of the board based on the number of sequences for each player
-    if (depth == MAX_DEPTH) {
+    if (depth == MAX_DEPTH) { // if we reached the maximum depth, return the value of the board based on the number of sequences for each player
         return sim_board.countSequences(this->symbol)
              - sim_board.countSequences(opponent_symbol());
     }
@@ -173,6 +176,7 @@ int FiveMinimaxPlayer::minimax(Five_FiveTactoe_board& sim_board, int depth, bool
         }
         return best_score;
     }
+    // if it's the opponent's turn, we want to minimize the score for the current player
     else {
         int best_score = std::numeric_limits<int>::max();
         for (const auto& move : sim_board.get_valid_moves(opponent_symbol())) {
@@ -266,26 +270,33 @@ bool Word_TicTacToe_board::is_valid_word(const std::string& word) const {
 
 
 
-    void Word_TicTacToe_board::load_dictionary(const std::string& filename) // load the dictionary from a file and store it in an unordered_set for fast searching
+    void Word_TicTacToe_board::load_dictionary(const std::string& filename)
 {
     std::ifstream file(filename);
 
     if (!file) {
-        std::cout << filename << " not found\n";
-        return;
+        throw std::runtime_error(filename + " not found");
     }
 
     std::string word;
 
     while (file >> word) {
-        for (size_t i = 0; i < word.size(); i++) {
-            word[i] = static_cast<char>(std::toupper(static_cast<unsigned char>(word[i]))); // convert to uppercase to match the board symbols
+        if (word.size() != 3) {   // we only need 3-letter words
+            continue;
+        }
+
+        for (size_t i = 0; i < word.size(); i++) { // convert each character to uppercase to ensure case-insensitive comparison
+            word[i] = static_cast<char>(std::toupper(static_cast<unsigned char>(word[i])));
         }
 
         dictionary.insert(word);
     }
-    
+
+    if (dictionary.empty()) {  
+        throw std::runtime_error(filename + " has no 3-letter words");
+    }
 }
+
 bool Word_TicTacToe_board::is_word(char a , char b , char c) const { // check if the three characters form a valid word
     std::string word(3, ' ');
     word[0] = a;
