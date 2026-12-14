@@ -4,6 +4,7 @@
 #include "Pyramid_Tic-Tac-Toe.h"
 #include "SUS_Game.h"
 #include "four_in_row.h"
+#include "Infinity.h"
 #include "numerical_tic_tac_toe.h"
 #include "Game3_4.h"
 #include "memory_tic_tac_toe.h"
@@ -20,6 +21,7 @@ void play_mem_tic();
 void play_4x4();
 void play_pyramid();
 void play_four_in_row();
+void play_infinity();
 
 int main() {
     while (true) {
@@ -35,6 +37,7 @@ int main() {
             << "7. 4x4 Tic-Tac-Toe\n"
             << "8. Pyramid Tic-Tac-Toe\n"
             << "9. Four in a row \n"
+            << "10. Infinity Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -74,6 +77,9 @@ int main() {
             break;
         case 9:
             play_four_in_row();
+            break;
+        case 10:
+            play_infinity();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
@@ -129,6 +135,15 @@ void play_SUS() {
 void play_four_in_row(){
     auto ui = std::make_shared<four_in_row_ConsoleUI>();
     auto board = std::make_shared<four_in_row_Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_infinity() {
+    auto ui = std::make_shared<infinityConsoleUI>();
+    auto board = std::make_shared<infinityBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
