@@ -11,6 +11,9 @@
 #include <iostream>
 #include <limits>
 #include <stdexcept>
+#include "misere.h"
+#include "diamond.h"
+
 
 void play_xo();
 void play_SUS();
@@ -22,6 +25,8 @@ void play_4x4();
 void play_pyramid();
 void play_four_in_row();
 void play_infinity();
+void play_misere_tic() ;
+void play_diamond();
 
 int main() {
     while (true) {
@@ -38,6 +43,9 @@ int main() {
             << "8. Pyramid Tic-Tac-Toe\n"
             << "9. Four in a row \n"
             << "10. Infinity Tic-Tac-Toe\n"
+            << "11. misere Tic-Tac-Toe\n"
+            << "12. diamond Tic-Tac-Toe\n"
+
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -80,6 +88,12 @@ int main() {
             break;
         case 10:
             play_infinity();
+            break;
+        case 11:
+            play_misere_tic();
+            break;
+        case 12:
+            play_diamond();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
@@ -186,6 +200,23 @@ void play_Word_Tactoe() {
 void play_mem_tic() {
     auto ui = std::make_shared<mem_ConsoleUI>();
     auto board = std::make_shared<memory_tic>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+
+void play_misere_tic() {
+    auto ui = std::make_shared<misere_ConsoleUI>();
+    auto board = std::make_shared<misere>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_diamond() {
+    auto ui = std::make_shared<diamond_ConsoleUI>();
+    auto board = std::make_shared<diamond>();
     auto players = ui->setup_players();
     bgf::GameEngine<char> game(board, players, ui);
     game.run();

@@ -111,8 +111,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> mem_ConsoleUI::setup_players()
         }
         };
     return {
-        create_player("Player 1 (Odd)" , '1'),
-        create_player("Player 2 (Even)", '2')
+        create_player("Player 1 (Odd)" , 'X'),
+        create_player("Player 2 (Even)", 'O')
     };
 }
 
