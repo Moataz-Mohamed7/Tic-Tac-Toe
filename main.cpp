@@ -4,7 +4,6 @@
 #include "Pyramid_Tic-Tac-Toe.h"
 #include "SUS_Game.h"
 #include "four_in_row.h"
-#include "Infinity.h"
 #include "numerical_tic_tac_toe.h"
 #include "Five_Five_Tic_Tac_Toe.h"
 #include "Word_Tic_Tac_Toe.h"
@@ -12,9 +11,6 @@
 #include <iostream>
 #include <limits>
 #include <stdexcept>
-#include "misere.h"
-#include "diamond.h"
-
 
 void play_xo();
 void play_SUS();
@@ -43,10 +39,6 @@ int main() {
             << "7. 4x4 Tic-Tac-Toe\n"
             << "8. Pyramid Tic-Tac-Toe\n"
             << "9. Four in a row \n"
-            << "10. Infinity Tic-Tac-Toe\n"
-            << "11. misere Tic-Tac-Toe\n"
-            << "12. diamond Tic-Tac-Toe\n"
-
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -86,15 +78,6 @@ int main() {
             break;
         case 9:
             play_four_in_row();
-            break;
-        case 10:
-            play_infinity();
-            break;
-        case 11:
-            play_misere_tic();
-            break;
-        case 12:
-            play_diamond();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
@@ -156,15 +139,6 @@ void play_four_in_row(){
     game.run();
 }
 
-void play_infinity() {
-    auto ui = std::make_shared<infinityConsoleUI>();
-    auto board = std::make_shared<infinityBoard>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
 void play_numerical_tic_tac_toe() {
     auto ui = std::make_shared<numerical_ConsoleUI>();
     auto board = std::make_shared<numerical_tic_tac_toe>();
@@ -201,23 +175,6 @@ void play_Word_Tactoe() {
 void play_mem_tic() {
     auto ui = std::make_shared<mem_ConsoleUI>();
     auto board = std::make_shared<memory_tic>();
-    auto players = ui->setup_players();
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
-
-void play_misere_tic() {
-    auto ui = std::make_shared<misere_ConsoleUI>();
-    auto board = std::make_shared<misere>();
-    auto players = ui->setup_players();
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
-void play_diamond() {
-    auto ui = std::make_shared<diamond_ConsoleUI>();
-    auto board = std::make_shared<diamond>();
     auto players = ui->setup_players();
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
