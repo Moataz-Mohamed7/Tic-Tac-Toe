@@ -6,7 +6,8 @@
 #include "four_in_row.h"
 #include "Infinity.h"
 #include "numerical_tic_tac_toe.h"
-#include "Game3_4.h"
+#include "Five_Five_Tic_Tac_Toe.h"
+#include "Word_Tic_Tac_Toe.h"
 #include "memory_tic_tac_toe.h"
 #include <iostream>
 #include <limits>
@@ -25,7 +26,7 @@ void play_4x4();
 void play_pyramid();
 void play_four_in_row();
 void play_infinity();
-void play_misere_tic() ;
+void play_misere_tic();
 void play_diamond();
 
 int main() {
