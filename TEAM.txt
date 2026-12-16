@@ -1,36 +1,23 @@
 // File with team details and who did which part of the code
-SECTION:       S23
+SECTION:       S23, S24
 
-ZIP_FILE:      A3_S23_Part1_ESRAA_20250482_20250656_20250181_20250178.zip
+ZIP_FILE:      A3_S23,24_Part2_Esraa_20250482_20250656_20250181_20250178.zip
 
-ID1:           20250181
-NAME1:         Habiba Roshdy abd_alkader
-FILES1:        numerical_tic_tac_toe.h, numerical_tic_tac_toe.cpp
-               Five_Five_Tic_Tac_Toe.h , Five_Five_Tic_Tac_Toe.cpp
-               Word_Tic_Tac_Toe.h  ,  Word_Tic_Tac_Toe.cpp
+ID1:           20250178
+NAME1:         Hazem Magdy Mohamed Hamed
+FILES1:        SUS_Game.h, SUS_Game.cpp, four_in_row.h, four_in_row.cpp (Individual + Smart AI); Group: numerical_tic_tac_toe.h, numerical_tic_tac_toe.cpp, Infinity.h, Infinity.cpp, memory_tic_tac_toe.h, memory_tic_tac_toe.cpp, main.cpp
 
-ID2:           20250178
-NAME2:         Hazem Magdy mohamed
-FILES2:        SUS_Game.h , SUS_Game.cpp
-               four_in_row.h , four_in_row.cpp
-               Infinity board logic
+ID2:           20250181
+NAME2:         Habiba Roshdy Abdelkader
+FILES2:        Five_Five_Tic_Tac_Toe.h, Five_Five_Tic_Tac_Toe.cpp, Word_Tic_Tac_Toe.h, Word_Tic_Tac_Toe.cpp, dic.txt (Individual + Smart AI); Group: numerical_tic_tac_toe.h, numerical_tic_tac_toe.cpp, Infinity.h, Infinity.cpp, memory_tic_tac_toe.h, memory_tic_tac_toe.cpp, main.cpp
 
+ID3:           20250482
+NAME3:         Kareem Ashraf Abdelkhalek
+FILES3:        misere.h, misere.cpp, diamond.h, diamond.cpp (Individual); Group: numerical_tic_tac_toe.h, numerical_tic_tac_toe.cpp, Infinity.h, Infinity.cpp, memory_tic_tac_toe.h, memory_tic_tac_toe.cpp, main.cpp
 
-ID3:           20250656
-NAME3:         moataz Mohamed fouad
-FILES3:        4x4Tic-Tac-Toe.h , 4x4Tic-Tac-Toe.cpp
-               Pyramid_Tic-Tac-Toe.h , Pyramid_Tic-Tac-Toe.cpp
-               GUI - VIDEO_GUI
-              Infinity ConsoleUI/input and testing, the UML diagram
-
-ID4:           20250482
-NAME4:         Kareem Ashraf Abd-alkhaliq 
-FILES4:        memory_tic_tac_toe.cpp, memory_tic_tac_toe.h
-               misere.h , misere.cpp
-               diamond.h , diamond.cpp
-
+ID4:           20250656
+NAME4:         Moataz Mohamed Fouad Hamed
+FILES4:        4x4Tic-Tac-Toe.h, 4x4Tic-Tac-Toe.cpp, Pyramid_Tic-Tac-Toe.h, Pyramid_Tic-Tac-Toe.cpp (Individual + Smart AI), BoardGames_Windows.cpp (Bonus Win32 GUI); Group: numerical_tic_tac_toe.h, numerical_tic_tac_toe.cpp, Infinity.h, Infinity.cpp, memory_tic_tac_toe.h, memory_tic_tac_toe.cpp, main.cpp
 
 GITHUB:        https://github.com/Moataz-Mohamed7/Tic-Tac-Toe
-
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+VIDEO_GUI:     https://drive.google.com/file/d/1JqS8SB4gSesu1EnQL7ZPEn2Hkeh299nw/view?usp=drive_link
