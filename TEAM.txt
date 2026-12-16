@@ -4,20 +4,31 @@ SECTION:       S23
 ZIP_FILE:      A3_S23_Part1_ESRAA_20250482_20250656_20250181_20250178.zip
 
 ID1:           20250181
-NAME1:         Habiba Roshdy abd_alkadir
+NAME1:         Habiba Roshdy abd_alkader
 FILES1:        numerical_tic_tac_toe.h, numerical_tic_tac_toe.cpp
+               Five_Five_Tic_Tac_Toe.h , Five_Five_Tic_Tac_Toe.cpp
+               Word_Tic_Tac_Toe.h  ,  Word_Tic_Tac_Toe.cpp
 
 ID2:           20250178
 NAME2:         Hazem Magdy mohamed
-FILES2:        
+FILES2:        SUS_Game.h , SUS_Game.cpp
+               four_in_row.h , four_in_row.cpp
+               Infinity board logic
+
 
 ID3:           20250656
 NAME3:         moataz Mohamed fouad
-FILES3:        
+FILES3:        4x4Tic-Tac-Toe.h , 4x4Tic-Tac-Toe.cpp
+               Pyramid_Tic-Tac-Toe.h , Pyramid_Tic-Tac-Toe.cpp
+               GUI - VIDEO_GUI
+              Infinity ConsoleUI/input and testing, the UML diagram
 
 ID4:           20250482
-NAME4:         Full Name
+NAME4:         Kareem Ashraf Abd-alkhaliq 
 FILES4:        memory_tic_tac_toe.cpp, memory_tic_tac_toe.h
+               misere.h , misere.cpp
+               diamond.h , diamond.cpp
+
 
 GITHUB:        https://github.com/Moataz-Mohamed7/Tic-Tac-Toe
 
