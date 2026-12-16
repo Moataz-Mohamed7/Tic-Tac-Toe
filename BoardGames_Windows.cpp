@@ -97,13 +97,13 @@ struct GameMeta {
 static const GameMeta kGames[NUM_GAMES] = {
     { GameId::XO,           "1. Classic X-O (3x3)",       "Classic X-O (3x3)",        "Align 3 of your symbols horizontally, vertically, or diagonally.", true  },
     { GameId::SUS,          "2. SUS Game (3x3)",          "SUS Game (3x3)",           "Form 'S-U-S' sequences to score points. Most points after 9 moves wins!", true  },
-    { GameId::NUMERICAL,    "3. Numerical Tic-Tac-Toe",   "Numerical Tic-Tac-Toe",    "Pick an Odd (P1) or Even (P2) number below, then click an empty cell to sum 15.", false },
+    { GameId::NUMERICAL,    "3. Numerical Tic-Tac-Toe",   "Numerical Tic-Tac-Toe",    "Pick an Odd (P1) or Even (P2) number below, then click a cell to sum 15.", false },
     { GameId::FIVE_FIVE,    "4. Five-Five Tic-Tac-Toe",   "Five-Five Tic-Tac-Toe",    "24 moves total on a 5x5 grid. Most 3-in-a-row sequences wins!", true  },
-    { GameId::WORD,         "5. Word Tic-Tac-Toe (3x3)",  "Word Tic-Tac-Toe (3x3)",   "Select a letter (A-Z) below or via keyboard, then click a cell to form a valid 3-letter word.", true  },
-    { GameId::MEMORY,       "6. Memory Tic-Tac-Toe (3x3)","Memory Tic-Tac-Toe (3x3)", "Placed marks become hidden ('?'). Remember positions to align 3 in a row!", false },
+    { GameId::WORD,         "5. Word Tic-Tac-Toe (3x3)",  "Word Tic-Tac-Toe (3x3)",   "Pick a letter (A-Z) below or on keyboard, then click a cell to form a word.", true  },
+    { GameId::MEMORY,       "6. Memory Tic-Tac-Toe (3x3)","Memory Tic-Tac-Toe (3x3)", "Align 3 of your symbols (X or O) horizontally, vertically, or diagonally.", false },
     { GameId::FOUR_BY_FOUR, "7. 4x4 Tic-Tac-Toe (Slide)", "4x4 Tic-Tac-Toe",          "Click one of your pieces to select it, then click an adjacent empty square.", true  },
     { GameId::PYRAMID,      "8. Pyramid Tic-Tac-Toe",     "Pyramid Tic-Tac-Toe",      "Align 3 symbols in a row, column, or diagonal on the pyramid board.", true  },
-    { GameId::FOUR_IN_ROW,  "9. Four in a Row (6x7)",     "Four in a Row (6x7)",      "Click any column to drop your piece to the lowest available row. Connect 4 to win!", true  },
+    { GameId::FOUR_IN_ROW,  "9. Four in a Row (6x7)",     "Four in a Row (6x7)",      "Click any column to drop your piece to the lowest row. Connect 4 to win!", true  },
     { GameId::INFINITY_XO,  "10. Infinity Tic-Tac-Toe",   "Infinity Tic-Tac-Toe",     "Only the last 6 moves stay on the board; older marks disappear!", true  },
     { GameId::MISERE,       "11. Misere Tic-Tac-Toe",     "Misere Tic-Tac-Toe",       "Reverse X-O: Avoid making 3 in a row! Completing 3 in a row LOSES.", false },
     { GameId::DIAMOND,      "12. Diamond Tic-Tac-Toe",    "Diamond Tic-Tac-Toe",      "Form BOTH a line of 3 AND a line of 4 in two different directions!", false }
@@ -273,8 +273,24 @@ void EnsureDictionaryAvailable() {
     std::ifstream local("dic.txt");
     if (local.good()) return;
 
-    const char* fallbackPaths[] = { "../dic.txt", "../../dic.txt", "extracted_games/dic.txt" };
-    for (const char* path : fallbackPaths) {
+    std::vector<std::string> fallbackPaths = {
+        "../dic.txt",
+        "../../dic.txt",
+        "extracted_games/dic.txt"
+    };
+
+    char exePath[MAX_PATH] = {};
+    if (GetModuleFileNameA(nullptr, exePath, MAX_PATH) > 0) {
+        std::string dir(exePath);
+        size_t pos = dir.find_last_of("\\/");
+        if (pos != std::string::npos) {
+            dir = dir.substr(0, pos + 1);
+            fallbackPaths.insert(fallbackPaths.begin(), dir + "dic.txt");
+            fallbackPaths.insert(fallbackPaths.begin() + 1, dir + "../dic.txt");
+        }
+    }
+
+    for (const auto& path : fallbackPaths) {
         std::ifstream src(path, std::ios::binary);
         if (src.good()) {
             std::ofstream dst("dic.txt", std::ios::binary);
@@ -667,7 +683,8 @@ void UpdateScreen(HWND hwnd) {
     bool isOver = (g_game->get_status() != bgf::GameStatus::IN_PROGRESS);
     bool isAITurn = (!isOver && g_game->get_current_player().get_type() != bgf::PlayerType::HUMAN);
 
-    const auto matrix = (g_activeGameId == GameId::MEMORY && isOver)
+    // Show actual X and O symbols on the GUI board for Memory Tic-Tac-Toe
+    const auto matrix = (g_activeGameId == GameId::MEMORY)
         ? brd.get_board_matrix()
         : brd.get_display_matrix();
 
@@ -1045,7 +1062,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         SendMessageA(g_btnRestart, WM_SETFONT, (WPARAM)g_fontBtn, TRUE);
         AttachHoverEffect(g_btnRestart);
 
-        // Player 1 Selector Row (widened label to prevent clipping "Player 1 (Odd):")
+        // Player 1 Selector Row
         g_p1Label = CreateWindowA("STATIC", "Player 1 (X):",
             WS_CHILD | SS_LEFT | SS_CENTERIMAGE,
             16, 50, 114, 30, hwnd, nullptr, nullptr, nullptr);
@@ -1069,7 +1086,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
         SendMessageA(g_btnP1Rand, WM_SETFONT, (WPARAM)g_fontBtn, TRUE);
         AttachHoverEffect(g_btnP1Rand);
 
-        // Player 2 Selector Row (widened label to prevent clipping "Player 2 (Even):")
+        // Player 2 Selector Row
         g_p2Label = CreateWindowA("STATIC", "Player 2 (O):",
             WS_CHILD | SS_LEFT | SS_CENTERIMAGE,
             16, 86, 114, 30, hwnd, nullptr, nullptr, nullptr);
@@ -1233,12 +1250,14 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     }
 
     if (msg == WM_CHAR) {
-        if (g_activeGameId == GameId::WORD && std::isalpha(static_cast<unsigned char>(wParam))) {
+        bool humanActiveTurn = (g_game && g_game->get_status() == bgf::GameStatus::IN_PROGRESS &&
+                                !g_aiThinking && g_game->get_current_player().get_type() == bgf::PlayerType::HUMAN);
+        if (humanActiveTurn && g_activeGameId == GameId::WORD && std::isalpha(static_cast<unsigned char>(wParam))) {
             g_selectedLetter = static_cast<char>(std::toupper(static_cast<unsigned char>(wParam)));
             UpdateScreen(hwnd);
             return 0;
         }
-        if (g_activeGameId == GameId::NUMERICAL && wParam >= '1' && wParam <= '9') {
+        if (humanActiveTurn && g_activeGameId == GameId::NUMERICAL && wParam >= '1' && wParam <= '9') {
             int num = static_cast<int>(wParam - '0');
             if (IsWindowEnabled(g_numBtns[num])) {
                 g_selectedNum = num;
@@ -1304,6 +1323,7 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
             return 0;
         }
         SetFocus(hwnd);
+        return 0;
     }
 
     if (msg == WM_DESTROY) {
@@ -1327,7 +1347,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
     wc.lpfnWndProc = WindowProc;
     wc.hInstance = hInstance;
     wc.lpszClassName = "FCAIBoardGamesWindow";
-    wc.hbrBackground = CreateSolidBrush(COL_TEAL_BG);
+    wc.hbrBackground = nullptr;
     wc.hCursor = LoadCursorA(nullptr, MAKEINTRESOURCEA(32512));
     RegisterClassA(&wc);
 
