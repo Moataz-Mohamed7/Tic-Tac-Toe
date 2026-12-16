@@ -21,6 +21,9 @@ void play_mem_tic();
 void play_4x4();
 void play_pyramid();
 void play_four_in_row();
+void play_infinity();
+void play_misere_tic();
+void play_diamond();
 
 int main() {
     while (true) {
