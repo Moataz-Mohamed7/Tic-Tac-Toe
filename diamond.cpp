@@ -134,12 +134,12 @@ std::optional<bgf::Move<char>> diamond_ConsoleUI::get_human_move(const bgf::Play
     int row = -1;
     int col = -1;
 
-    std::cout << "\n" << player.get_name() << " (" << player.get_symbol()<< "), enter row and column (0 to 2): ";
+    std::cout << "\n" << player.get_name() << " (" << player.get_symbol()<< "), enter row and column (0 to 4): ";
 
     while (!(std::cin >> row >> col) || row < 0 || row > 4 || col < 0 || col > 4) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Please enter two numbers between 0 and 2 for row and column: ";
+        std::cout << "Invalid input. Please enter two numbers between 0 and 4 for row and column: ";
     }
     return bgf::Move<char>(row, col, player.get_symbol());
 }
